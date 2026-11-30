@@ -16,9 +16,6 @@ import {
   ScanText,
   GitCompare,
   Unlock,
-  Laptop,
-  Download,
-  HelpCircle,
   X,
   FileText,
   Crop,
@@ -27,7 +24,6 @@ import {
   Zap,
   Cpu,
 } from 'lucide-react';
-import { usePwaInstall } from '../hooks/usePwaInstall';
 import { TOOLS } from '../data/tools';
 import type { ToolId, ToolCategory } from '../types';
 
@@ -57,9 +53,7 @@ const iconMap: Record<string, React.FC<{ className?: string }>> = {
 export const ToolGrid: React.FC<ToolGridProps> = ({ onSelectTool }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<ToolCategory | 'all'>('all');
-  const [showInstructions, setShowInstructions] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const { canInstall, isInstalled, promptInstall } = usePwaInstall();
 
   // Keyboard shortcut Ctrl+K or / to focus search
   useEffect(() => {
@@ -75,14 +69,6 @@ export const ToolGrid: React.FC<ToolGridProps> = ({ onSelectTool }) => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
-
-  const handleInstallClick = () => {
-    if (canInstall) {
-      promptInstall();
-    } else {
-      setShowInstructions((prev) => !prev);
-    }
-  };
 
   const filteredTools = TOOLS.filter((tool) => {
     const matchesSearch =
@@ -197,74 +183,6 @@ export const ToolGrid: React.FC<ToolGridProps> = ({ onSelectTool }) => {
           ))}
         </div>
       </div>
-
-      {/* PWA Windows Native App Banner */}
-      {!isInstalled && (
-        <div className="mb-12 max-w-4xl mx-auto bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 rounded-3xl p-6 sm:p-7 text-white shadow-xl border border-indigo-500/20 relative overflow-hidden group">
-          <div className="absolute -right-16 -bottom-16 w-60 h-60 bg-indigo-500/10 blur-3xl rounded-full pointer-events-none" />
-
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-5 relative z-10">
-            <div className="flex items-center gap-4 text-center sm:text-left">
-              <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shrink-0 shadow-lg shadow-indigo-500/30 ring-1 ring-white/20">
-                <Laptop className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <div className="flex items-center justify-center sm:justify-start gap-2">
-                  <h4 className="font-extrabold text-base tracking-tight text-white">
-                    Instalar como App Nativa en Windows
-                  </h4>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-indigo-500/30 text-indigo-300 border border-indigo-400/30">
-                    Offline
-                  </span>
-                </div>
-                <p className="text-xs text-slate-300 mt-1 max-w-lg">
-                  Lanza tus herramientas instantáneamente desde tu barra de tareas o menú de inicio, con funcionamiento 100% offline sin necesidad de conexión.
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleInstallClick}
-              aria-label="Instalar PDFStudio Pro en Windows"
-              className="shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 active:from-indigo-700 active:to-violet-700 text-white text-xs font-extrabold rounded-xl shadow-lg shadow-indigo-600/30 transition-all transform hover:-translate-y-0.5 cursor-pointer"
-            >
-              <Download className="w-4 h-4" />
-              <span>{canInstall ? 'Instalar en Windows' : 'Cómo Instalar'}</span>
-            </button>
-          </div>
-
-          {showInstructions && (
-            <div className="mt-5 pt-4 border-t border-slate-800 text-xs text-slate-300 space-y-2 relative z-10">
-              <div className="flex items-start justify-between">
-                <p className="font-semibold text-white flex items-center gap-1.5">
-                  <HelpCircle className="w-4 h-4 text-indigo-400" />
-                  Instrucciones de instalación en Google Chrome o Microsoft Edge:
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setShowInstructions(false)}
-                  aria-label="Cerrar instrucciones"
-                  className="text-slate-400 hover:text-white cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-              <ol className="list-decimal list-inside space-y-1 pl-2 text-slate-300">
-                <li>
-                  En tu navegador, pulsa en el icono de instalación (<strong>🖥️ Instalar</strong> o <strong>➕</strong>) situado a la derecha de la barra de direcciones.
-                </li>
-                <li>
-                  Haz clic en <strong>"Instalar"</strong> en el cuadro de diálogo.
-                </li>
-                <li>
-                  ¡Listo! La aplicación se abrirá como ventana nativa independiente y podrás anclarla a Windows.
-                </li>
-              </ol>
-            </div>
-          )}
-        </div>
-      )}
 
       {/* Grid of Tools (Bento Pro Cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
