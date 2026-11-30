@@ -5,6 +5,7 @@ import JSZip from 'jszip';
 import { createWorker } from 'tesseract.js';
 import { Document, Packer, Paragraph, TextRun, HeadingLevel, PageBreak } from 'docx';
 import type { Annotation, PageInfo } from '../types';
+import { PDFJS_CMAP_URL, PDFJS_STANDARD_FONTS_URL, TESSERACT_OFFLINE_OPTIONS } from './offlineAssets';
 
 export function formatFileSize(bytes: number): string {
   if (bytes === 0) return '0 B';
@@ -52,7 +53,8 @@ export async function getPdfJsDocument(pdfData: ArrayBuffer | Uint8Array) {
   const cloned = clonePdfData(pdfData);
   const loadingTask = pdfjsLib.getDocument({
     data: cloned,
-    cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdfjs-dist/3.11.174/cmaps/',
+    cMapUrl: PDFJS_CMAP_URL,
+    standardFontDataUrl: PDFJS_STANDARD_FONTS_URL,
     cMapPacked: true,
   });
   return await loadingTask.promise;
@@ -1009,7 +1011,8 @@ export async function checkPdfPassword(
     const loadingTask = pdfjsLib.getDocument({
       data: cloned,
       password,
-      cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdfjs-dist/3.11.174/cmaps/',
+      cMapUrl: PDFJS_CMAP_URL,
+      standardFontDataUrl: PDFJS_STANDARD_FONTS_URL,
       cMapPacked: true,
     });
     await loadingTask.promise;
@@ -1036,7 +1039,8 @@ export async function unlockPdf(
     pdfJsDoc = await pdfjsLib.getDocument({
       data: cloned,
       password,
-      cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdfjs-dist/3.11.174/cmaps/',
+      cMapUrl: PDFJS_CMAP_URL,
+      standardFontDataUrl: PDFJS_STANDARD_FONTS_URL,
       cMapPacked: true,
     }).promise;
   } catch (err: any) {
@@ -1373,13 +1377,14 @@ export async function performOcr(
 
     const lang = options.language || 'spa';
     worker = await createWorker(lang, undefined, {
+      ...TESSERACT_OFFLINE_OPTIONS,
       logger: (m) => {
         if (!onProgress) return;
         if (isInitializing) {
           if (m.status === 'loading tesseract core') {
             onProgress('Cargando núcleo Tesseract WebAssembly...', Math.round(5 + (m.progress || 0) * 10));
           } else if (m.status === 'loading language traineddata') {
-            onProgress(`Descargando modelo lingüístico (${lang})...`, Math.round(15 + (m.progress || 0) * 15));
+            onProgress(`Cargando modelo lingüístico (${lang})...`, Math.round(15 + (m.progress || 0) * 15));
           } else if (m.status === 'initializing tesseract' || m.status === 'initializing api') {
             onProgress('Preparando motor Tesseract OCR...', Math.round(30 + (m.progress || 0) * 10));
           }
@@ -1807,7 +1812,7 @@ export async function convertPdfToWord(
 
           if (!ocrWorker) {
             const lang = options.language || 'spa';
-            ocrWorker = await createWorker(lang);
+            ocrWorker = await createWorker(lang, undefined, TESSERACT_OFFLINE_OPTIONS);
             try {
               await ocrWorker.setParameters({
                 preserve_interword_spaces: '1',

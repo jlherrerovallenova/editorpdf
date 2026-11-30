@@ -108,3 +108,26 @@ O para previsualizar la compilación:
 ```bash
 npm run preview
 ```
+
+---
+
+## 🖥️ App de Escritorio para Windows (Electron)
+
+La aplicación también se distribuye como programa de escritorio de Windows, **100% sin conexión** (motor OCR, 9 idiomas, fuentes y mapas de caracteres incluidos).
+
+- Probar la app de escritorio sin empaquetar:
+  ```bash
+  npm run desktop
+  ```
+- Generar el instalador y la versión portable:
+  ```bash
+  npm run dist
+  ```
+  Los ejecutables se crean en la carpeta `release/`:
+  - `PDFStudio Pro Setup <versión>.exe` — instalador con accesos directos en el escritorio y el menú Inicio.
+  - `PDFStudio-Pro-portable-<versión>.exe` — ejecutable portable, sin instalación.
+
+Notas:
+- `scripts/copy-offline-assets.mjs` copia automáticamente en `public/vendor` (ignorada en git) el motor Tesseract, los modelos de idioma y los recursos de pdf.js antes de `dev` y `build`.
+- Se recomienda Node.js 22 LTS o superior.
+- Al no estar firmado digitalmente, Windows SmartScreen puede mostrar un aviso la primera vez: *Más información → Ejecutar de todas formas*.
