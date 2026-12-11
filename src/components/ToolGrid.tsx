@@ -10,7 +10,6 @@ import {
   Stamp,
   Lock,
   Search,
-  Sparkles,
   ArrowRight,
   Hash,
   ScanText,
@@ -20,9 +19,6 @@ import {
   FileText,
   Crop,
   EyeOff,
-  ShieldCheck,
-  Zap,
-  Cpu,
 } from 'lucide-react';
 import { TOOLS } from '../data/tools';
 import type { ToolId, ToolCategory } from '../types';
@@ -82,51 +78,17 @@ export const ToolGrid: React.FC<ToolGridProps> = ({ onSelectTool }) => {
   });
 
   return (
-    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       {/* Background Ambient Glow Orbs */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-96 pointer-events-none -z-10 overflow-hidden">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl" />
         <div className="absolute top-12 right-1/4 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl" />
       </div>
 
-      {/* Hero Header */}
-      <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
-        {/* Next-gen Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 border border-indigo-200/60 text-indigo-700 text-xs font-extrabold uppercase tracking-wider mb-6 shadow-xs">
-          <Sparkles className="w-3.5 h-3.5 text-indigo-600 animate-pulse" />
-          <span>Motor Local WebAssembly • 100% Confidencial</span>
-        </div>
-
-        {/* High-impact Title */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.08]">
-          Herramientas PDF de nivel{' '}
-          <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 bg-clip-text text-transparent">
-            profesional
-          </span>
-        </h1>
-
-        <p className="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed">
-          Manipula, transforma y protege tus documentos sin límites. Todo se ejecuta de forma nativa en tu propio navegador con máxima velocidad y privacidad absoluta.
-        </p>
-
-        {/* Pro Capability Chips */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-slate-600">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/80 rounded-full border border-slate-200/80 shadow-2xs">
-            <Cpu className="w-3.5 h-3.5 text-indigo-600" />
-            16 Herramientas Integradas
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/80 rounded-full border border-slate-200/80 shadow-2xs">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            Cero Subidas a Servidores
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/80 rounded-full border border-slate-200/80 shadow-2xs">
-            <Zap className="w-3.5 h-3.5 text-amber-500" />
-            Sin Registro ni Límites
-          </span>
-        </div>
-
+      {/* Search & Category Controls */}
+      <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
         {/* Floating Command Search Bar */}
-        <div className="mt-9 max-w-xl mx-auto relative group">
+        <div className="max-w-xl mx-auto relative group">
           <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500/20 via-purple-500/20 to-cyan-500/20 rounded-3xl blur-lg opacity-0 group-focus-within:opacity-100 transition duration-300" />
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-4 sm:pl-5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-indigo-600 transition-colors">
