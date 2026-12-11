@@ -21,8 +21,16 @@ import App from './App.tsx';
 const isElectron = navigator.userAgent.includes('Electron');
 if ('serviceWorker' in navigator && !isElectron) {
   window.addEventListener('load', () => {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !refreshing) {
+        refreshing = true;
+        window.location.reload();
+      }
+    });
     navigator.serviceWorker
-      .register('/sw.js')
+      .register('/sw.js', { updateViaCache: 'none' })
       .then((reg) => {
         console.log('PDFMaster PWA Service Worker registrado con éxito:', reg.scope);
       })

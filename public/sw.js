@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pdfmaster-v1';
+const CACHE_NAME = 'pdfmaster-v2';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
@@ -42,7 +42,7 @@ self.addEventListener('activate', (event) => {
 // Helper for navigation requests (HTML)
 async function handleNavigate(request) {
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: 'no-cache' });
     if (response && response.ok) {
       const clone = response.clone();
       const cache = await caches.open(CACHE_NAME);
